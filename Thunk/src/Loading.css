@@ -1,0 +1,116 @@
+/* 定义一个类名为 spinner 的元素，这是一个自定义的动画加载器 */
+.spinner {
+    /* CSS 变量定义，便于统一管理和修改样式参数 */
+    --size: 30px;
+    /* 每个小方块的尺寸，单位是 px */
+    --first-block-clr: #005bba;
+    /* 第一个小方块（前块）的颜色：蓝色 */
+    --second-block-clr: #fed500;
+    /* 第二个小方块（后块）的颜色：黄色 */
+    width: 100px;
+    /* 整个 spinner 容器的宽度 */
+    height: 100px;
+    /* 整个 spinner 容器的高度 */
+    margin: 0 auto;
+    /* 上下边距为 0，左右自动居中显示 */
+}
+
+/* 
+         ::after 和 ::before 是伪元素，它们不占用 DOM 节点，
+         但可以用来创建额外的视觉元素，这里用来创建两个小方块。
+        */
+
+/* 为 .spinner 设置 ::after 和 ::before 伪元素的基础样式 */
+.spinner::after,
+.spinner::before {
+    box-sizing: border-box;
+    /* 盒模型计算方式：包含 padding 和 border 在内 */
+    position: absolute;
+    /* 伪元素的定位方式为绝对定位，相对于父容器 .spinner */
+    content: "";
+    /* 伪元素的内容为空字符串 */
+    /* 每个伪元素的宽高，即小方块的大小 */
+    width: var(--size);
+    height: var(--size);
+    /* 小方块的初始位置：水平和垂直方向都位于容器的中心点 */
+    top: 50%;
+    left: 50%;
+    /* 使用 cubic-bezier 缓动函数，实现一种带有弹性的动画效果 */
+    animation: up 2.4s cubic-bezier(0, 0, 0.24, 1.21) infinite;
+    /* 设置小方块的背景颜色，第一个默认是蓝色 */
+    background: var(--first-block-clr);
+}
+
+/* 
+         单独设置 ::after 伪元素，即第二个小方块（通常是黄色），
+         与 ::before（第一个小方块/蓝色）形成对比和交替运动
+        */
+.spinner::after {
+    background: var(--second-block-clr);
+    /* 将背景色改为黄色，与前面的蓝色区分开 */
+    /* 初始位置调整：将此方块向上和向左偏移一个方块尺寸的距离，
+               目的是让它和 ::before 方块错开，形成两个独立的方块
+            */
+    top: calc(50% - var(--size));
+    /* 垂直方向上移一个方块高度 */
+    left: calc(50% - var(--size));
+    /* 水平方向上移一个方块宽度 */
+    /* 此方块执行的是 "down" 动画，即向下和向右移动的动画 */
+    animation: down 2.4s cubic-bezier(0, 0, 0.24, 1.21) infinite;
+}
+
+/* 
+         定义名为 "down" 的动画，控制第二个方块（yellow）的运动轨迹：
+         从左上角开始，先向右，再向下，再向右下，最后回到原位附近，循环往复
+        */
+@keyframes down {
+
+    0%,
+    100% {
+        /* 动画开始和结束时，方块不做任何位移或变形 */
+        transform: none;
+    }
+
+    25% {
+        /* 在动画进行到 25% 时，方块向右移动自身宽度的 100%（即一个方块的距离） */
+        transform: translateX(100%);
+    }
+
+    50% {
+        /* 在 50% 时，方块既向右也向下移动一个方块的距离，即右下角 */
+        transform: translateX(100%) translateY(100%);
+    }
+
+    75% {
+        /* 在 75% 时，方块向下移动一个方块的距离，即正下方 */
+        transform: translateY(100%);
+    }
+}
+
+/* 
+         定义名为 "up" 的动画，控制第一个方块（blue）的运动轨迹：
+         从右下角开始，先向左，再向上，再向左上，最后回到原位附近，循环往复
+        */
+@keyframes up {
+
+    0%,
+    100% {
+        /* 动画开始和结束时，保持原位，不做变化 */
+        transform: none;
+    }
+
+    25% {
+        /* 在 25% 时，方块向左移动一个方块的距离 */
+        transform: translateX(-100%);
+    }
+
+    50% {
+        /* 在 50% 时，方块既向左也向上移动一个方块的距离，即左上角 */
+        transform: translateX(-100%) translateY(-100%);
+    }
+
+    75% {
+        /* 在 75% 时，方块向上移动一个方块的距离，即正上方 */
+        transform: translateY(-100%);
+    }
+}

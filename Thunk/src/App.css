@@ -1,0 +1,11 @@
+img {
+  height: 200px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(200px, 1fr));
+  gap: 12rem;
+  padding: 1rem;
+
+}
